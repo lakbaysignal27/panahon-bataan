@@ -1,0 +1,14 @@
+[
+  {"slug":"abucay","name":"Abucay","latitude":14.73347,"longitude":120.53358},
+  {"slug":"bagac","name":"Bagac","latitude":14.5962,"longitude":120.3928},
+  {"slug":"balanga","name":"Balanga City","latitude":14.67611,"longitude":120.53611},
+  {"slug":"dinalupihan","name":"Dinalupihan","latitude":14.87827,"longitude":120.45221},
+  {"slug":"hermosa","name":"Hermosa","latitude":14.8314,"longitude":120.5081},
+  {"slug":"limay","name":"Limay","latitude":14.56194,"longitude":120.59833},
+  {"slug":"mariveles","name":"Mariveles","latitude":14.43385,"longitude":120.48569},
+  {"slug":"morong","name":"Morong","latitude":14.67889,"longitude":120.26611},
+  {"slug":"orani","name":"Orani","latitude":14.8006,"longitude":120.5371},
+  {"slug":"orion","name":"Orion","latitude":14.62056,"longitude":120.58167},
+  {"slug":"pilar","name":"Pilar","latitude":14.66,"longitude":120.56528},
+  {"slug":"samal","name":"Samal","latitude":14.76778,"longitude":120.54306}
+]

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "weather": {"state":"not_checked","checkedAt":null,"lastSuccessAt":null},
+  "advisories": {"state":"not_checked","checkedAt":null,"lastSuccessAt":null,"items":[]},
+  "locations": [
+    {"slug":"abucay","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"bagac","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"balanga","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"dinalupihan","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"hermosa","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"limay","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"mariveles","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"morong","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"orani","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"orion","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"pilar","state":"not_checked","fetchedAt":null,"current":null,"hourly":null},
+    {"slug":"samal","state":"not_checked","fetchedAt":null,"current":null,"hourly":null}
+  ]
+}
