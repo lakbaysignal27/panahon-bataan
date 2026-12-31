@@ -1,0 +1,72 @@
+name: Update and deploy Panahon Bataan
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - data/snapshot.json
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: panahon-bataan-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: true
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Fetch weather and PAGASA advisories
+        env:
+          NODE_USE_SYSTEM_CA: '1'
+          NODE_EXTRA_CA_CERTS: ${{ github.workspace }}/certs/globalsign-r46-ov-tls-ca-2025.pem
+        run: node scripts/update.mjs
+      - name: Validate data
+        run: node scripts/check-data.mjs
+      - name: Build site
+        run: node scripts/build.mjs
+      - name: Save snapshot update
+        run: |
+          if [[ -n "$(git status --porcelain -- data/snapshot.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/snapshot.json
+            git commit -m "Update Bataan weather snapshot"
+            git push
+          fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages site
+        id: deployment
+        uses: actions/deploy-pages@v4
