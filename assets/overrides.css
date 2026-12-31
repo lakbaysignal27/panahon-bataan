@@ -1,0 +1,4 @@
+.shell{width:min(100% - 28px,720px)}
+.text-button,.language-switch button,.refresh-button{font:600 .76rem ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.sync-status.partial .dot{background:var(--amber)}
+@media(max-width:600px){.shell{width:min(100% - 22px,720px)}}
