@@ -3,8 +3,6 @@ name: Update and deploy Panahon Bataan
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - data/snapshot.json
   schedule:
     - cron: "13,43 * * * *"
   workflow_dispatch:
@@ -14,19 +12,19 @@ permissions:
 
 concurrency:
   group: panahon-bataan-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       pages: write
     steps:
       - name: Check out project
         uses: actions/checkout@v6
         with:
-          persist-credentials: true
+          persist-credentials: false
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
@@ -40,15 +38,6 @@ jobs:
         run: node scripts/check-data.mjs
       - name: Build site
         run: node scripts/build.mjs
-      - name: Save snapshot update
-        run: |
-          if [[ -n "$(git status --porcelain -- data/snapshot.json)" ]]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/snapshot.json
-            git commit -m "Update Bataan weather snapshot"
-            git push
-          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
