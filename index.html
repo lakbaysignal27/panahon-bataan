@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="Weather model estimates for Bataan's 12 city and municipal centers, with current PAGASA CAP advisories.">
+  <title>Panahon Bataan — Weather and advisories</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/overrides.css">
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-line">
+        <img src="./assets/mark.svg" alt="" width="30" height="30">
+        <h1>Panahon Bataan</h1>
+      </div>
+      <p class="subtitle" data-i18n="subtitle">Bataan weather estimates and PAGASA advisories</p>
+      <div class="header-meta">
+        <time id="live-clock" class="clock" aria-label="Philippine Standard Time"></time>
+        <span id="sync-status" class="sync-status" role="status"><span class="dot"></span><span id="sync-label">CHECKING</span></span>
+      </div>
+      <div class="header-tools">
+        <span class="sync-line"><span data-i18n="lastUpdated">Last data check:</span> <time id="updated-time">Not checked yet</time></span>
+        <div class="switches">
+          <button id="theme-toggle" class="text-button" type="button" aria-label="Switch theme">Light</button>
+          <div class="language-switch" role="group" aria-label="Language">
+            <button id="english" type="button" aria-pressed="true">EN</button>
+            <button id="tagalog" type="button" aria-pressed="false">TL</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel alert-panel" aria-labelledby="alert-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="officialFeed">OFFICIAL FEED</p>
+          <h2 id="alert-title" data-i18n="advisories">Active PAGASA Advisories</h2>
+        </div>
+        <a href="https://panahon.gov.ph/" target="_blank" rel="noreferrer" class="source-link">PAGASA ↗</a>
+      </div>
+      <div id="advisory-content" class="advisory-content">
+        <p class="empty-state" data-i18n="loadingAdvisories">Checking the latest feed…</p>
+      </div>
+      <p class="fine-print" data-i18n="advisoryLimit">A missing match is not an all-clear. Follow PAGASA and LGU instructions.</p>
+    </section>
+
+    <section class="forecast-section" aria-labelledby="forecast-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="modelForecast">MODEL FORECAST</p>
+          <h2 id="forecast-title" data-i18n="townCenters">12 LGU centers</h2>
+        </div>
+        <button id="refresh" class="refresh-button" type="button">Refresh</button>
+      </div>
+      <p class="section-note" data-i18n="coverageNote">One model point near each city or municipal center. This is not barangay-level weather or a flood warning.</p>
+      <div id="location-grid" class="location-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="panel how-panel" aria-labelledby="how-title">
+      <p class="eyebrow" data-i18n="readThis">READ THIS</p>
+      <h2 id="how-title" data-i18n="whatNumbersMean">What these numbers mean</h2>
+      <p data-i18n="modelLimit">Temperature, wind and rain chance are Open-Meteo model estimates at the listed coordinates. Conditions can differ across a large municipality.</p>
+      <p data-i18n="safetyLimit">Rain chance is not a flood prediction or a travel clearance. Check official notices and local conditions before acting.</p>
+    </section>
+
+    <footer class="site-footer">
+      <nav aria-label="Project and data links">
+        <a id="repo-link" href="https://github.com/lakbaysignal27/panahon-bataan">GitHub repository</a>
+        <a href="https://panahon.gov.ph/">PAGASA</a>
+        <a href="https://www.bataan.gov.ph/city-municipalities/">Bataan LGUs</a>
+        <a href="https://open-meteo.com/en/docs">Open-Meteo</a>
+      </nav>
+      <p>Independent community project · Built for Bataan · Open source</p>
+      <p class="fine-print">Weather data by <a href="https://open-meteo.com/" rel="noreferrer">Open-Meteo</a>, CC BY 4.0. Not an official emergency service.</p>
+    </footer>
+  </main>
+</body>
+</html>
